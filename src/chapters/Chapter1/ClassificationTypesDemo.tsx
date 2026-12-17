@@ -2,7 +2,39 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Check, CircleDot, Circle } from 'lucide-react'
 import { InteractiveCard } from '../../components/ui/InteractiveCard'
-import { MachineBrainNode } from './animalIcons'
+import { MachineBrainNode, PetAvatar } from './animalIcons'
+
+function HandwrittenSevenGraphic() {
+  return (
+    <div className="inline-flex items-center justify-center w-20 h-20 rounded-xl bg-stone-900 border-2 border-stone-700 shadow-inner mx-auto">
+      <svg viewBox="0 0 80 80" className="w-16 h-16">
+        {/* Slight paper/pixel grid */}
+        <path
+          d="M0 20H80 M0 40H80 M0 60H80 M20 0V80 M40 0V80 M60 0V80"
+          stroke="rgba(255,255,255,0.06)"
+          strokeWidth="1"
+        />
+        {/* Organic handwritten '7' stroke with subtle top tick & slight slant */}
+        <path
+          d="M19 25 C 21 19, 25 18, 56 17 C 52 29, 43 47, 36 65"
+          fill="none"
+          stroke="#f8fafc"
+          strokeWidth="6.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Subtle handwritten crossbar */}
+        <path
+          d="M34 41 C 41 40, 47 40, 53 39"
+          fill="none"
+          stroke="#e2e8f0"
+          strokeWidth="4.2"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  )
+}
 
 type ClassType = 'binary' | 'multiclass' | 'multilabel'
 
@@ -91,25 +123,13 @@ const DATA: Record<
       {
         id: 'mc-2',
         title: '這張圖是哪個手寫數字？',
-        emoji: '✍️',
-        description: '一張字跡有點潦草、頂部有一橫的手寫數字「7」',
+        emoji: '7️⃣',
+        description: '一張字跡有點潦草、中間帶一橫的手寫數字「7」',
         outputs: [
           { label: '數字 7', selected: true },
           { label: '數字 1', selected: false },
           { label: '數字 2', selected: false },
           { label: '數字 9', selected: false },
-        ],
-      },
-      {
-        id: 'mc-3',
-        title: '下一個字最可能是什麼？（LLM 預告！）',
-        emoji: '🤖',
-        description: '「今天天氣真好，我們一起去公園 ___」',
-        outputs: [
-          { label: '「散步」', selected: true },
-          { label: '「野餐」', selected: false },
-          { label: '「運動」', selected: false },
-          { label: '「寫微積分」', selected: false },
         ],
       },
     ],
@@ -253,7 +273,15 @@ export function ClassificationTypesDemo() {
             <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-stone-400 mb-2">
               INPUT（輸入）
             </div>
-            <div className="text-4xl mb-2">{example.emoji}</div>
+            <div className="mb-2.5 flex justify-center">
+              {example.id === 'mc-2' ? (
+                <HandwrittenSevenGraphic />
+              ) : example.id === 'mc-1' ? (
+                <PetAvatar kind="shiba" size={76} />
+              ) : (
+                <div className="text-4xl">{example.emoji}</div>
+              )}
+            </div>
             <div className="font-bold text-sm sm:text-base text-stone-900 leading-snug">
               {example.title}
             </div>
@@ -327,17 +355,6 @@ export function ClassificationTypesDemo() {
                         )}
                         <span>{out.label}</span>
                       </div>
-                      {out.selected && (
-                        <span
-                          className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
-                            isMultiLabel
-                              ? 'bg-violet-600 text-white'
-                              : 'bg-blue-600 text-white'
-                          }`}
-                        >
-                          符合
-                        </span>
-                      )}
                     </div>
                   )
                 })}

@@ -304,23 +304,24 @@ export function TrainingVsInferenceDemo() {
       </div>
 
       {/* Prominent Formula & Decision Rule Banner */}
-      <div className="mb-5 rounded-xl bg-stone-900 text-stone-100 p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div className="font-mono text-sm sm:text-base leading-relaxed">
-          <span className="text-stone-400">score = </span>
-          <span className="text-blue-300 font-bold">w₁</span>
-          <span className="text-stone-400"> × x₁ + </span>
-          <span className="text-blue-300 font-bold">w₂</span>
-          <span className="text-stone-400"> × x₂ + </span>
-          <span className="text-amber-300 font-bold">b</span>
-          <span className="hidden sm:inline text-stone-500 mx-2">|</span>
-          <span className="block sm:inline text-xs sm:text-sm text-stone-300 mt-1 sm:mt-0">
+      <div className="mb-5 rounded-xl bg-stone-900 text-stone-100 p-4 sm:p-5 space-y-2.5">
+        <div className="font-mono text-sm sm:text-base leading-relaxed space-y-1.5">
+          <div>
+            <span className="text-stone-400">score = </span>
+            <span className="text-blue-300 font-bold">w₁</span>
+            <span className="text-stone-400"> × x₁ + </span>
+            <span className="text-blue-300 font-bold">w₂</span>
+            <span className="text-stone-400"> × x₂ + </span>
+            <span className="text-amber-300 font-bold">b</span>
+          </div>
+          <div className="text-xs sm:text-sm text-stone-300">
             目前參數：
-            <strong className="text-blue-300">{params.w1.toFixed(2)}</strong>×x₁{' '}
-            <strong className="text-blue-300">{formatSigned(params.w2)}</strong>×x₂{' '}
+            <strong className="text-blue-300">{params.w1.toFixed(2)}</strong> × x₁{' '}
+            <strong className="text-blue-300">{formatSigned(params.w2)}</strong> × x₂{' '}
             <strong className="text-amber-300">{formatSigned(params.b)}</strong>
-          </span>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-xs font-bold shrink-0">
+        <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-bold">
           <span className="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
             score &gt; 0 → Pass（歐趴）
           </span>
