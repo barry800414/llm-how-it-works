@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  html.presentation-root {
+    font-size: 20px;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(120, 113, 108, 0.18) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Custom sleek range slider for interactive demos */
+input[type="range"].course-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 7px;
+  border-radius: 9999px;
+  background: #e7e5e4;
+  outline: none;
+}
+
+input[type="range"].course-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #2563eb;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].course-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
