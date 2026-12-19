@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Lock, Compass } from 'lucide-react'
 import { ChapterSection, SubSection } from '../../components/ui/ChapterSection'
 import { Callout } from '../../components/ui/Callout'
 import { CollapsibleDetail } from '../../components/ui/CollapsibleDetail'
@@ -159,6 +159,84 @@ export function Chapter3() {
 
         <Gpt2RealExampleDemo />
       </SubSection>
+
+      {/* Chapter 3 Recap Diagram: Progress inside the Magic Black Box */}
+      <div className="rounded-2xl border-2 border-stone-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 font-extrabold text-stone-900 text-base sm:text-lg">
+            <Compass className="w-5 h-5 text-blue-600" />
+            <span>階段回顧（Recap）：我們解開「文字接龍黑盒子」的哪裡了？</span>
+          </div>
+          <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+            已完成 2 / 4 關卡
+          </span>
+        </div>
+
+        <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
+          別忘了我們的大目標：正在一層一層揭開「很會玩文字接龍的魔術黑盒子」裡面到底是怎麼運作的。
+          剛剛在第 3 章，我們已經把最前面「<strong>文字 → Token → 向量</strong>」的轉換看懂了；接下來第 4～5 章就要正式走進黑盒子最神秘的核心！
+        </p>
+
+        {/* Visual Black-Box Progress Pipeline */}
+        <div className="rounded-2xl border-2 border-dashed border-stone-300 bg-stone-50/70 p-4 sm:p-5">
+          <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-stone-400 mb-3 text-center">
+            📦 文字接龍魔術黑盒子（內部透視圖）
+          </div>
+
+          <div className="flex flex-col md:flex-row items-center justify-between gap-2.5 text-center">
+            {/* Input */}
+            <div className="w-full md:flex-1 rounded-xl bg-white border border-stone-200 p-3">
+              <div className="text-[11px] font-mono text-stone-400">INPUT</div>
+              <div className="font-bold text-stone-800 text-sm mt-0.5">輸入文字</div>
+            </div>
+
+            <ArrowRight className="w-4 h-4 text-emerald-500 shrink-0 rotate-90 md:rotate-0" />
+
+            {/* Unlocked 1: Tokenizer */}
+            <div className="w-full md:flex-1 rounded-xl bg-emerald-50/80 border-2 border-emerald-400 p-3 shadow-2xs">
+              <div className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                已揭曉 (3.b)
+              </div>
+              <div className="font-extrabold text-stone-900 text-sm mt-0.5">Tokenization</div>
+              <div className="text-[11px] text-emerald-800/80 mt-0.5">文字 → Token ID</div>
+            </div>
+
+            <ArrowRight className="w-4 h-4 text-emerald-500 shrink-0 rotate-90 md:rotate-0" />
+
+            {/* Unlocked 2: Embedding */}
+            <div className="w-full md:flex-1 rounded-xl bg-emerald-50/80 border-2 border-emerald-400 p-3 shadow-2xs">
+              <div className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                已揭曉 (3.c)
+              </div>
+              <div className="font-extrabold text-stone-900 text-sm mt-0.5">Embedding</div>
+              <div className="text-[11px] text-emerald-800/80 mt-0.5">Token → 語意向量</div>
+            </div>
+
+            <ArrowRight className="w-4 h-4 text-blue-500 shrink-0 rotate-90 md:rotate-0" />
+
+            {/* Next Up: Model Core */}
+            <div className="w-full md:flex-[1.3] rounded-xl bg-stone-900 text-white border-2 border-blue-500 p-3 shadow-sm">
+              <div className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300">
+                <Lock className="w-3.5 h-3.5" />
+                接下來揭曉！
+              </div>
+              <div className="font-extrabold text-sm mt-0.5">模型核心運算</div>
+              <div className="text-[11px] text-blue-200 mt-0.5">Ch 4 自注意力 · Ch 5 架構</div>
+            </div>
+
+            <ArrowRight className="w-4 h-4 text-stone-400 shrink-0 rotate-90 md:rotate-0" />
+
+            {/* Output */}
+            <div className="w-full md:flex-1 rounded-xl bg-white border border-stone-200 p-3">
+              <div className="text-[11px] font-mono text-stone-400">OUTPUT</div>
+              <div className="font-bold text-stone-800 text-sm mt-0.5">預測下一個字</div>
+              <div className="text-[11px] text-stone-400 mt-0.5">反查辭典轉回文字</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </ChapterSection>
   )
 }

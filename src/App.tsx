@@ -6,6 +6,7 @@ import { UpcomingChapterCard } from './components/layout/UpcomingChapterCard'
 import { Chapter1 } from './chapters/Chapter1/Chapter1'
 import { Chapter2 } from './chapters/Chapter2/Chapter2'
 import { Chapter3 } from './chapters/Chapter3/Chapter3'
+import { Chapter4 } from './chapters/Chapter4/Chapter4'
 import { COURSE_CHAPTERS } from './data/courseChapters'
 
 export default function App() {
@@ -123,12 +124,13 @@ export default function App() {
         >
           <HeroSection />
 
-          {/* Chapters 1 - 3: Fully interactive */}
+          {/* Chapters 1 - 4: Fully interactive */}
           <Chapter1 />
           <Chapter2 />
           <Chapter3 />
+          <Chapter4 />
 
-          {/* Chapters 4-8: Structured roadmap cards to be built step-by-step */}
+          {/* Chapters 5-8: Structured roadmap cards to be built step-by-step */}
           <div className="pt-4">
             {upcomingChapters.map((chapter) => (
               <UpcomingChapterCard key={chapter.id} chapter={chapter} />
